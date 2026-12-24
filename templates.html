@@ -46,9 +46,9 @@
     <main id="main" class="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-9"></main>
   </div>
 
-  <script src="./templates_data.js?v=17"></script>
-  <script src="./clauses_data.js?v=2"></script>
-  <script src="./letters.js?v=5"></script>
+  <script src="./templates_data.js?v=18"></script>
+  <script src="./clauses_data.js?v=3"></script>
+  <script src="./letters.js?v=6"></script>
   <script>
     const TYPES = ['全部','函','書函','開會通知','會勘通知','大簽','簡簽','公文簽註單','會議紀錄','會勘紀錄','電子郵件'];
     const ORIGIN = { nas:'本處發過的公文', sop:'SOP 標準文字', syn:'依格式擬寫', anon:'匿名案例' };
@@ -110,15 +110,15 @@
       const cnt = ty => ty === '全部' ? byStage.length : byStage.filter(t => t.type === ty).length;
       const list = S.type === '全部' ? byStage : byStage.filter(t => t.type === S.type);
       let h = S.q
-        ? `<div class="flex flex-wrap items-end justify-between gap-2"><h2 class="h-page">「${esc(S.q)}」找到 ${[all.length ? all.length + ' 篇公文' : '', formHits(S.q).length ? formHits(S.q).length + ' 份表單' : '', lawHits(S.q).length ? lawHits(S.q).length + ' 條契約條文' : ''].filter(Boolean).join('、') || '0 篇'}</h2><button onclick="clearQ()" class="text-sm font-bold text-blue-700 underline underline-offset-4">清除搜尋，回到分類</button></div>`
+        ? `<div class="flex flex-wrap items-end justify-between gap-2"><h2 class="h-page">「${esc(S.q)}」${!all.length && !formHits(S.q).length && !lawHits(S.q).length ? '沒有完全符合的' : '找到 '}${[all.length ? all.length + ' 篇公文' : '', formHits(S.q).length ? formHits(S.q).length + ' 份表單' : '', lawHits(S.q).length ? lawHits(S.q).length + ' 條契約條文' : ''].filter(Boolean).join('、')}</h2><button onclick="clearQ()" class="text-sm font-bold text-blue-700 underline underline-offset-4">清除搜尋，回到分類</button></div>`
         : band(c.name, c.note, CAT_ST[c.id]);
       h += `<div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="文件類型">${TYPES.filter(ty => cnt(ty) || ty === S.type).map(ty => `<button onclick="pickType('${ty}')" aria-pressed="${S.type === ty}" class="tbtn aria-pressed:bg-blue-50 aria-pressed:border-blue-600 aria-pressed:text-blue-800">${ty}<span class="ml-1.5 text-[13px] text-slate-500">${cnt(ty)}</span></button>`).join('')}${S.stage && !S.q ? `<button onclick="pickStage('')" class="tbtn !text-blue-700">只看${stageName(S.stage)}，按這裡看全部</button>` : ''}</div>`;
       const fs = S.q ? formHits(S.q) : [], ls = S.q ? lawHits(S.q) : [];
       if (ls.length) h += `<details class="mt-5 rounded-2xl border border-slate-200 bg-white" ${list.length ? '' : 'open'}><summary class="cursor-pointer px-4 py-3 text-[16px] font-bold">相關的契約條文 ${ls.length} 條</summary><div class="px-4 pb-4">${lawTable(ls)}</div></details>`;
       if (fs.length) h += `<details class="mt-5 rounded-2xl border border-slate-200 bg-slate-50" ${list.length ? '' : 'open'}><summary class="cursor-pointer px-4 py-3 text-[15px] font-bold text-slate-900">相關的空白表單 ${fs.length} 份，可下載</summary><div class="px-2 sm:px-3 pb-3 space-y-2.5">${fs.map(Letters.formRow).join('')}</div></details>`;
       if ((fs.length || ls.length) && !list.length) ;
-      else if (!list.length && S.q && Letters.suggest(S.q).length) h += `<p class="mt-5 text-[15px] text-slate-600">沒有完全相同的字，最接近的是這幾篇：</p><div class="mt-3 space-y-3">${Letters.suggest(S.q).map(card).join('')}</div>`;
-      else if (!list.length) h += `<div class="mt-8 p-8 bg-white rounded-2xl border border-slate-200 text-slate-600 leading-7">沒有符合的範本。試試較短的詞，例如「停工」「陳情」，或打開上方的關鍵字索引。</div>`;
+      else if (!list.length && S.q && Letters.suggest(S.q).length) h += `<p class="mt-5 text-[15px] text-slate-600">最接近的是這幾篇：</p><div class="mt-3 space-y-3">${Letters.suggest(S.q).map(card).join('')}</div>`;
+      else if (!list.length) h += `<div class="mt-8 p-8 bg-white rounded-2xl border border-slate-200 text-slate-600 leading-7">這個情況沒有現成的範本。可以換短一點的詞，例如「停工」「陳情」，或到 Gemini 輸入 @public-works-review 直接問。</div>`;
       else if (S.q) h += `<div class="mt-5 space-y-3">${list.map(card).join('')}</div>`;
       else stagesOf(S.cat).forEach(s => { const L = list.filter(t => t.stage[S.cat] === s); if (L.length) h += `<section class="mt-7"><h3 class="h-sec mb-3">${stageName(s)}</h3><div class="space-y-3">${L.map(card).join('')}</div></section>`; });
       main.innerHTML = h;
