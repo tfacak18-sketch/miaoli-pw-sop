@@ -67,8 +67,8 @@
     <main id="main" class="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8"></main>
   </div>
 
-  <script src="./templates_data.js?v=13"></script>
-  <script src="./letters.js?v=2"></script>
+  <script src="./templates_data.js?v=14"></script>
+  <script src="./letters.js?v=3"></script>
   <script>
     const TYPES = ['全部','函','書函','開會通知','會勘通知','大簽','簡簽','公文簽註單','會議紀錄','會勘紀錄','電子郵件'];
     const ORIGIN = { nas:['真實案例','text-emerald-700'], sop:['本處 SOP 標準文','text-blue-700'], syn:['標準擬稿','text-amber-700'], anon:['匿名結構','text-slate-600'] };
@@ -167,7 +167,7 @@
         <h2 class="mt-8 text-2xl font-black">我遇到什麼情況</h2><p class="mt-1.5 text-[15px] text-slate-600 leading-7">從情況找公文，點下去就能看內容和複製。</p>
         <div class="mt-4 lg:columns-2 gap-5">${TEMPLATE_SITUATIONS.map(([n, ids]) => `<section class="break-inside-avoid mb-5 bg-white rounded-2xl border border-slate-200 p-3 sm:p-4"><h3 class="px-3 pt-1 pb-1.5 text-base font-black text-slate-900">${n}</h3>${ids.map(get).map(pickRow).join('')}</section>`).join('')}</div>`;
     }
-    function onAsk(v) { const L = v.trim().length > 1 ? Letters.suggest(v) : []; askHits.innerHTML = L.length ? `<div class="mt-3 bg-white text-slate-900 rounded-xl p-2">${L.map(pickRow).join('')}</div>` : ''; }
+    function onAsk(v) { const F = /管理費|試算|空[汙污]費.*(算|多少)/.test(v) ? Letters.forms.filter(f => f.id === 'c01') : [], L = !F.length && v.trim().length > 1 ? Letters.suggest(v) : []; askHits.innerHTML = F.length ? `<div class="mt-3 bg-white text-slate-900 rounded-xl p-2">${F.map(Letters.formRow).join('')}</div>` : L.length ? `<div class="mt-3 bg-white text-slate-900 rounded-xl p-2">${L.map(pickRow).join('')}</div>` : v.trim().length > 3 ? `<p class="mt-3 text-[15px] leading-7 text-slate-300">這個情況沒有現成的公文範本。按「複製問題」，到 Gemini 貼上，股長會教你怎麼處理。</p>` : ''; }
     function copyAsk() { const v = ask.value.trim(); if (!v) { ask.focus(); return; } Letters.copy(Letters.askPrompt(v), '已複製，到 Gemini 貼上就能問'); }
     function goHome() { S.home = true; S.forms = false; S.q = ''; q.value = ''; S.open = null; history.replaceState(null, '', location.pathname); render(); closeMenu(); scrollTo(0, 0); }
 
