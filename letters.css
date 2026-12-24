@@ -1,9 +1,15 @@
 /* 公文範本共用樣式：index.html 與 templates.html 都用這一份 */
-.doc { font-size: 16px; line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.doc { font-family: "DFKai-SB", "BiauKai", "標楷體", "Noto Serif TC", serif; font-size: 18px; line-height: 1.95; color: #101918; white-space: pre-wrap; overflow-wrap: anywhere; }
 .doc .ln { display: block; min-height: 1em; }
-.var { background: #FEF3C7; color: #92400E; border-radius: 4px; padding: 1px 4px; box-shadow: inset 0 -2px 0 #F59E0B; outline: none; cursor: text; }
-.var:focus { background: #FFFFFF; box-shadow: 0 0 0 2px #2563EB; color: #0F172A; }
-.var.done { background: #DCFCE7; color: #166534; box-shadow: inset 0 -2px 0 #22C55E; }
-.val { box-shadow: inset 0 -1px 0 #93C5FD; }
-.lbl { font-weight: 700; color: #1E3A8A; }
-#letters button:focus-visible, #letters a:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+.var { background: #FAF1CF; color: #55400F; border-radius: 2px; padding: 1px 3px; box-shadow: inset 0 -1px 0 #A07E2B; outline: none; cursor: text; }
+.var:focus { background: #fff; box-shadow: 0 0 0 2px #125E69; color: #101918; }
+.var.done { background: #E8F1EA; color: #1F4D30; box-shadow: inset 0 -1px 0 #4C8A62; }
+.val { box-shadow: inset 0 -1px 0 #AACDD1; }
+.lbl { font-weight: 700; }
+.setup { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 28px; padding: 14px 0; border-top: 1px solid #C3CDCB; border-bottom: 1px solid #C3CDCB; }
+.setup dt { font-size: 13px; color: #5F6E6C; }
+.setup dd { font-size: 15px; font-weight: 600; line-height: 1.6; }
+.setup .wide { grid-column: span 2; }
+.paper { border: 1px solid #C3CDCB; background: #fff; padding: 32px 40px; }
+.tips { border-left: 3px solid #D6BF7C; padding: 2px 0 2px 18px; }
+@media (max-width: 640px) { .paper { padding: 20px 16px; } .doc { font-size: 17px; } .setup { grid-template-columns: 1fr; } .setup .wide { grid-column: auto; } }

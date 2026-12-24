@@ -4,74 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>工務組｜優良公文・簽呈・會議紀錄範本庫</title>
+  <title>公文範本｜工務組作業手冊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { fontFamily: {
-      sans: ['"Noto Sans TC"', '"Microsoft JhengHei"', 'sans-serif'],
-      mono: ['"JetBrains Mono"', 'Consolas', 'monospace'] } } } };
-  </script>
-  <link rel="stylesheet" href="./letters.css?v=1">
-  <style>
-    body { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: #F1F5F9; color: #0F172A; }
-    .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 999px; }
-    mark { background: #FDE68A; color: inherit; border-radius: 3px; }
-    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-    @media print { #sidebar, header, .no-print { display: none !important; } }
-  </style>
+  <script src="./theme.js?v=1"></script>
+  <link rel="stylesheet" href="./site.css?v=1">
+  <link rel="stylesheet" href="./letters.css?v=2">
 </head>
-<body class="min-h-screen flex flex-col lg:flex-row selection:bg-blue-600 selection:text-white">
+<body class="min-h-screen flex flex-col lg:flex-row">
 
-  <div class="lg:hidden sticky top-0 z-40 bg-slate-950 text-white px-4 py-3 flex items-center gap-3 shadow-md">
-    <button onclick="toggleMenu()" aria-label="開啟分類選單" class="p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-    <div><div class="text-xs text-blue-400 font-bold">農水苗栗管理處・工務組</div><div class="text-sm font-black">公文・簽呈・會議紀錄範本庫</div></div>
+  <div class="lg:hidden sticky top-0 z-40 bg-white border-b border-slate-200 px-4 py-2.5 flex items-center gap-3">
+    <button onclick="toggleMenu()" aria-label="開啟分類選單" class="tbtn">選單</button>
+    <div class="text-[16px] font-bold">公文範本</div>
   </div>
-  <div id="backdrop" onclick="toggleMenu()" class="fixed inset-0 bg-slate-950/60 z-40 hidden lg:hidden"></div>
+  <div id="backdrop" onclick="toggleMenu()" class="fixed inset-0 bg-slate-950/50 z-40 hidden lg:hidden"></div>
 
-  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-80 shrink-0 bg-[#090E1A] text-slate-100 flex flex-col border-r border-slate-800/80 -translate-x-full lg:translate-x-0 transition-transform duration-200">
-    <div class="p-5 border-b border-slate-800/90 bg-gradient-to-br from-slate-900 via-[#0B132B] to-slate-950">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.6a1 1 0 01.7.3l5.4 5.4a1 1 0 01.3.7V19a2 2 0 01-2 2z"/></svg>
-        </div>
-        <div><div class="text-[11px] font-bold text-cyan-400">農業部農田水利署苗栗管理處</div><h1 class="text-base font-black text-white">工務組公文範本庫</h1></div>
-      </div>
-      <div class="mt-4 space-y-1.5" aria-label="切換頁面">
-        <a href="./index.html" class="block px-3 py-2 rounded-lg text-xs font-bold bg-slate-800/80 text-slate-200 hover:bg-slate-700">📸 新人全流程 SOP 圖解</a>
-        <div class="px-3 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white" aria-current="page">🏆 優良公文・簽呈・會議紀錄範本庫</div>
-        <a href="./cheatsheet.html" class="block px-3 py-2 rounded-lg text-xs font-bold bg-slate-800/80 text-slate-200 hover:bg-slate-700">🖨️ 一頁式 A4 速查卡</a>
+  <aside id="sidebar" class="side fixed lg:sticky top-0 left-0 z-50 h-screen w-80 shrink-0 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    <div class="side-head !pb-2">
+      <div class="side-org">農業部農田水利署苗栗管理處</div>
+      <h1 class="side-title">工務組作業手冊</h1>
+      <div class="pages" aria-label="切換頁面">
+        <a href="./index.html">作業流程</a>
+        <div aria-current="page">公文範本</div>
+        <a href="./cheatsheet.html">速查卡</a>
       </div>
     </div>
-    <nav id="nav" class="flex-1 overflow-y-auto thin-scroll p-3 space-y-1" aria-label="範本分類"></nav>
-    <div class="p-4 border-t border-slate-800/90 text-xs text-slate-400 leading-relaxed">在 Gemini 輸入 <code class="px-1 rounded bg-slate-800 text-cyan-300 font-mono">@public-works-review</code>，上傳附件就能審查並產出公文。</div>
+    <nav id="nav" class="flex-1 overflow-y-auto thin-scroll px-2.5 pb-5 pt-2" aria-label="範本分類"></nav>
+    <div class="side-foot">要審附件或寫公文，在 Gemini 輸入 <code>@public-works-review</code>，再把檔案傳上去。</div>
   </aside>
 
   <div class="flex-1 min-w-0">
-    <header class="lg:sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-8 py-3">
-      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row gap-2.5">
-        <div class="relative flex-1">
-          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input id="q" type="search" oninput="onSearch(this.value)" aria-label="搜尋範本" placeholder="搜尋公文和表單，例如：展延 保險、陳情 占用" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-[15px] focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
-        </div>
-        <button id="idxBtn" onclick="toggleIndex()" aria-expanded="false" aria-controls="idx" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white hover:bg-slate-700 whitespace-nowrap">🔎 關鍵字索引</button>
+    <header class="bar lg:sticky top-0 z-30 px-4 sm:px-8 py-3">
+      <div class="max-w-5xl mx-auto flex gap-2.5">
+        <input id="q" type="search" oninput="onSearch(this.value)" aria-label="搜尋範本" placeholder="搜尋公文、表單和契約條文，例如：展延 保險" class="find flex-1 min-w-0" />
+        <button id="idxBtn" onclick="toggleIndex()" aria-expanded="false" aria-controls="idx" class="tbtn">關鍵字</button>
       </div>
       <section id="idx" class="hidden max-w-5xl mx-auto mt-3 pb-1 max-h-[60vh] overflow-y-auto thin-scroll"></section>
     </header>
-    <main id="main" class="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8"></main>
+    <main id="main" class="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-9"></main>
   </div>
 
-  <script src="./templates_data.js?v=14"></script>
-  <script src="./letters.js?v=3"></script>
+  <script src="./templates_data.js?v=15"></script>
+  <script src="./clauses_data.js?v=1"></script>
+  <script src="./letters.js?v=4"></script>
   <script>
     const TYPES = ['全部','函','書函','開會通知','會勘通知','大簽','簡簽','公文簽註單','會議紀錄','會勘紀錄','電子郵件'];
-    const ORIGIN = { nas:['真實案例','text-emerald-700'], sop:['本處 SOP 標準文','text-blue-700'], syn:['標準擬稿','text-amber-700'], anon:['匿名結構','text-slate-600'] };
+    const ORIGIN = { nas:'本處發過的公文', sop:'SOP 標準文字', syn:'依格式擬寫', anon:'匿名案例' };
     const THEMES = [
       ['招標與決標', t => /招標|決標|契約書/.test(st(t))],
       ['開工、計畫與履約', t => /開工|計畫|履約管理/.test(st(t))],
@@ -98,11 +78,11 @@
     const stageName = s => s.replace(/^\d+\s*/, '');
 
     function renderNav() {
-      nav.innerHTML = `<button onclick="goHome()" aria-current="${S.home && !S.q && !S.forms}" class="w-full text-left px-3 py-2.5 rounded-xl flex items-start gap-3 ${S.home && !S.q && !S.forms ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-900'}"><span class="text-lg leading-6">🧭</span><span><span class="block text-sm font-bold leading-6">我遇到什麼情況</span><span class="block text-xs text-slate-400">問股長，或依情況找公文</span></span></button><button onclick="goForms()" aria-current="${!!S.forms && !S.q}" class="w-full text-left px-3 py-2.5 rounded-xl flex items-start gap-3 ${S.forms && !S.q ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-900'}"><span class="text-lg leading-6">📥</span><span class="flex-1"><span class="block text-sm font-bold leading-6">常用表單下載</span><span class="block text-xs text-slate-400">空白表單，下載就能填</span></span><span class="text-xs font-mono text-slate-400 leading-6">${Letters.forms.length}</span></button>` + TEMPLATE_CATS.map(c => {
-        const on = c.id === S.cat && !S.q && !S.home && !S.forms, n = TEMPLATE_DATA.filter(t => t.cats.includes(c.id)).length;
-        return `<div><button onclick="pickCat(${c.id})" aria-expanded="${on}" class="w-full text-left px-3 py-2.5 rounded-xl flex items-start gap-3 ${on ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-900'}">
-          <span class="text-lg leading-6">${c.icon}</span><span class="flex-1 min-w-0"><span class="block text-sm font-bold leading-6">${c.name}</span><span class="block text-xs text-slate-400">${c.sub}</span></span><span class="text-xs font-mono text-slate-400 leading-6">${n}</span></button>
-          ${on ? `<div class="mt-1 mb-2 ml-6 pl-3 border-l border-slate-700">${stagesOf(c.id).map(s => `<button onclick="pickStage('${s}')" class="block w-full text-left px-2.5 py-1.5 rounded-lg text-[13px] ${S.stage === s ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-900'}">${stageName(s)}</button>`).join('')}</div>` : ''}</div>`;
+      const top = (on, fn, name, n) => `<button onclick="${fn}" aria-current="${!!on && !S.q}" class="side-item !grid-cols-[1fr_auto]"><span class="!text-inherit">${name}</span><span>${n}</span></button>`;
+      nav.innerHTML = top(S.home, 'goHome()', '依情況找', '') + top(S.forms, 'goForms()', '空白表單', Letters.forms.length + ' 份') + top(S.law, 'goLaw()', '契約條文', '') + `<div class="side-group">依工程類別</div>` + TEMPLATE_CATS.map(c => {
+        const on = c.id === S.cat && !S.q && !S.home && !S.forms && !S.law, n = TEMPLATE_DATA.filter(t => t.cats.includes(c.id)).length;
+        return `<button onclick="pickCat(${c.id})" aria-expanded="${on}" aria-current="${on}" class="side-item !grid-cols-[1fr_auto]"><span class="!text-inherit">${c.name}<span class="block text-[13px] font-normal text-slate-500">${c.sub}</span></span><span>${n} 篇</span></button>
+          ${on ? `<div class="my-1 ml-3 border-l border-slate-300">${stagesOf(c.id).map(s => `<button onclick="pickStage('${s}')" class="block w-full text-left pl-4 pr-2 py-1.5 -ml-px border-l-2 text-[14px] ${S.stage === s ? 'border-blue-600 text-blue-700 font-bold' : 'border-transparent text-slate-600 hover:text-blue-700'}">${stageName(s)}</button>`).join('')}</div>` : ''}`;
       }).join('');
     }
 
@@ -110,25 +90,27 @@
       idx.innerHTML = `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 pt-2">` + THEMES.map(([name, f]) => {
         const m = {}; TEMPLATE_DATA.filter(f).forEach(t => t.keywords.forEach(k => m[k] = 1));
         const ks = Object.keys(m).map(k => [k, TEMPLATE_DATA.filter(t => t._s.includes(norm(k))).length]).sort((a,b) => b[1]-a[1]);
-        return `<div><h2 class="text-sm font-black text-slate-900 mb-1.5">${name}</h2><div class="flex flex-wrap gap-1.5">${ks.map(([k,n]) => `<button onclick="useKey('${k}')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-600 hover:text-white text-[13px] text-slate-700">${k}<span class="ml-1 text-[11px] opacity-60">${n}</span></button>`).join('')}</div></div>`;
+        return `<div><h2 class="text-[15px] font-black mb-1.5">${name}</h2><div class="flex flex-wrap gap-1.5">${ks.map(([k,n]) => `<button onclick="useKey('${k}')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-100 text-[14px] text-slate-700">${k}</button>`).join('')}</div></div>`;
       }).join('') + `</div>`;
     }
 
     function render() {
       renderNav();
       if (S.forms && !S.q) { main.innerHTML = formsPage(); return; }
+      if (S.law && !S.q) { main.innerHTML = lawPage(); return; }
       if (S.home && !S.q) { main.innerHTML = home(); return; }
       const all = pool(), c = TEMPLATE_CATS.find(x => x.id === S.cat);
       const byStage = S.q || !S.stage ? all : all.filter(t => t.stage[S.cat] === S.stage);
       const cnt = ty => ty === '全部' ? byStage.length : byStage.filter(t => t.type === ty).length;
       const list = S.type === '全部' ? byStage : byStage.filter(t => t.type === S.type);
       let h = S.q
-        ? `<div class="flex flex-wrap items-end justify-between gap-2"><h2 class="text-2xl font-black">「${esc(S.q)}」找到 ${[all.length ? all.length + ' 篇公文' : '', formHits(S.q).length ? formHits(S.q).length + ' 份表單' : ''].filter(Boolean).join('、') || '0 篇'}</h2><button onclick="clearQ()" class="text-sm font-bold text-blue-700 underline underline-offset-4">清除搜尋，回到分類</button></div>`
-        : `<h2 class="text-2xl font-black">${c.icon} ${c.name}</h2><p class="mt-1.5 text-[15px] text-slate-600 leading-7 max-w-3xl">${c.note}</p>`;
-      h += `<div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="文件類型">${TYPES.filter(ty => cnt(ty) || ty === S.type).map(ty => `<button onclick="pickType('${ty}')" aria-pressed="${S.type === ty}" class="px-3 py-1.5 rounded-lg text-sm font-bold border ${S.type === ty ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-500'}">${ty}<span class="ml-1.5 font-mono text-xs opacity-60">${cnt(ty)}</span></button>`).join('')}${S.stage && !S.q ? `<button onclick="pickStage('')" class="px-3 py-1.5 rounded-lg text-sm font-bold text-blue-700 bg-blue-50 border border-blue-200">階段：${stageName(S.stage)} ✕</button>` : ''}</div>`;
-      const fs = S.q ? formHits(S.q) : [];
+        ? `<div class="flex flex-wrap items-end justify-between gap-2"><h2 class="text-2xl font-black">「${esc(S.q)}」找到 ${[all.length ? all.length + ' 篇公文' : '', formHits(S.q).length ? formHits(S.q).length + ' 份表單' : '', lawHits(S.q).length ? lawHits(S.q).length + ' 條契約條文' : ''].filter(Boolean).join('、') || '0 篇'}</h2><button onclick="clearQ()" class="text-sm font-bold text-blue-700 underline underline-offset-4">清除搜尋，回到分類</button></div>`
+        : `<h2 class="text-2xl font-black">${c.name}</h2><p class="mt-2 text-[16px] text-slate-700 leading-8 max-w-3xl">${c.note}</p>`;
+      h += `<div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="文件類型">${TYPES.filter(ty => cnt(ty) || ty === S.type).map(ty => `<button onclick="pickType('${ty}')" aria-pressed="${S.type === ty}" class="tbtn aria-pressed:bg-blue-50 aria-pressed:border-blue-600 aria-pressed:text-blue-800">${ty}<span class="ml-1.5 text-[13px] text-slate-500">${cnt(ty)}</span></button>`).join('')}${S.stage && !S.q ? `<button onclick="pickStage('')" class="tbtn !text-blue-700">只看${stageName(S.stage)}，按這裡看全部</button>` : ''}</div>`;
+      const fs = S.q ? formHits(S.q) : [], ls = S.q ? lawHits(S.q) : [];
+      if (ls.length) h += `<details class="mt-5 rounded-2xl border border-slate-200 bg-white" ${list.length ? '' : 'open'}><summary class="cursor-pointer px-4 py-3 text-[16px] font-bold">相關的契約條文 ${ls.length} 條</summary><div class="px-4 pb-4">${lawTable(ls)}</div></details>`;
       if (fs.length) h += `<details class="mt-5 rounded-2xl border border-slate-200 bg-slate-50" ${list.length ? '' : 'open'}><summary class="cursor-pointer px-4 py-3 text-[15px] font-bold text-slate-900">相關的空白表單 ${fs.length} 份，可下載</summary><div class="px-2 sm:px-3 pb-3 space-y-2.5">${fs.map(Letters.formRow).join('')}</div></details>`;
-      if (fs.length && !list.length) ;
+      if ((fs.length || ls.length) && !list.length) ;
       else if (!list.length && S.q && Letters.suggest(S.q).length) h += `<p class="mt-5 text-[15px] text-slate-600">沒有完全相同的字，最接近的是這幾篇：</p><div class="mt-3 space-y-3">${Letters.suggest(S.q).map(card).join('')}</div>`;
       else if (!list.length) h += `<div class="mt-8 p-8 bg-white rounded-2xl border border-slate-200 text-slate-600 leading-7">沒有符合的範本。試試較短的詞，例如「停工」「陳情」，或打開上方的關鍵字索引。</div>`;
       else if (S.q) h += `<div class="mt-5 space-y-3">${list.map(card).join('')}</div>`;
@@ -141,38 +123,45 @@
       return `<article id="c-${t.id}" class="bg-white rounded-2xl border ${o ? 'border-blue-400 shadow-lg' : 'border-slate-200 hover:border-blue-300'} scroll-mt-28">
         <button onclick="openCard('${t.id}')" aria-expanded="${o}" class="w-full text-left px-4 sm:px-5 py-4 flex items-start gap-3">
           ${Letters.badge(t)}
-          <span class="flex-1 min-w-0"><span class="block text-base font-bold text-slate-900 leading-7">${hl(t.title)}</span><span class="block text-[14px] text-slate-700 leading-6">${hl(t.when)}</span><span class="block text-[13px] text-slate-500 leading-6"><b class="${og[1]}">${og[0]}</b>　${t.keywords.slice(0,4).map(hl).join('、')}</span></span>
+          <span class="flex-1 min-w-0"><span class="block text-[17px] font-bold leading-7">${hl(t.title)}</span><span class="block text-[15px] text-slate-700 leading-7">${hl(t.when)}</span><span class="block text-[14px] text-slate-500 leading-6">${og}　${t.keywords.slice(0,4).map(hl).join('、')}</span></span>
           <span class="shrink-0 text-slate-400 text-sm mt-1" aria-hidden="true">${o ? '收合' : '展開'}</span></button>${o ? detail(t) : ''}</article>`;
     }
     function hl(s) { s = esc(s); if (!S.q) return s; S.q.split(/\s+/).filter(Boolean).forEach(w => { const e = esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); s = s.replace(new RegExp(e,'gi'), m => `<mark>${m}</mark>`); }); return s; }
 
     Letters.hl = hl;
     const detail = t => `<div class="px-4 sm:px-5 pb-5 border-t border-slate-100 pt-4">${Letters.detail(t)}
-        <div class="mt-4 flex flex-wrap items-center gap-1.5">${t.keywords.map(k => `<button onclick="useKey('${k}')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-600 hover:text-white text-[13px] text-slate-700">#${k}</button>`).join('')}${t.sop ? `<a href="./index.html#sop-${t.sop}" class="ml-auto text-sm font-bold text-blue-700 underline underline-offset-4">看 SOP ${t.sop} 圖解</a>` : ''}</div></div>`;
+        <div class="mt-4 flex flex-wrap items-center gap-1.5">${t.keywords.map(k => `<button onclick="useKey('${k}')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-100 text-[14px] text-slate-700">${k}</button>`).join('')}${t.sop ? `<a href="./index.html#sop-${t.sop}" class="ml-auto text-sm font-bold text-blue-700 underline underline-offset-4">看 SOP ${t.sop} 圖解</a>` : ''}</div></div>`;
 
     // 表單下載
     const formHits = q => { const w = norm(q).split(' ').filter(Boolean); return Letters.forms.filter(f => { const s = norm([f.name, f.when, f.note, f.who, f.group].join(' ')); return w.every(x => s.includes(x)); }); };
-    const formsPage = () => `<h2 class="text-2xl font-black">常用表單下載</h2><p class="mt-1.5 text-[15px] text-slate-600 leading-7 max-w-3xl">都是空白表單，個人資料已清掉。上方搜尋列也能找表單，例如輸入「展延」「保固」。填好的表單含有個資或帳號時，請存在自己的電腦或公務資料夾。</p>${[...new Set(Letters.forms.map(f => f.group))].map(g => `<section class="mt-7"><h3 class="text-base font-black text-slate-800 mb-2.5">${g}</h3><div class="space-y-2.5">${Letters.forms.filter(f => f.group === g).map(Letters.formRow).join('')}</div></section>`).join('')}`;
-    function goForms() { S.forms = true; S.home = false; S.q = ''; q.value = ''; S.open = null; history.replaceState(null, '', '#forms'); render(); closeMenu(); scrollTo(0, 0); }
+    const formsPage = () => `<h2 class="text-2xl font-black">空白表單</h2><p class="mt-2 text-[16px] text-slate-700 leading-8 max-w-3xl">填好的表單含有個資或帳號時，請存在自己的電腦或公務資料夾。</p>${[...new Set(Letters.forms.map(f => f.group))].map(g => `<section class="mt-7"><h3 class="text-base font-black text-slate-800 mb-2.5">${g}</h3><div class="space-y-2.5">${Letters.forms.filter(f => f.group === g).map(Letters.formRow).join('')}</div></section>`).join('')}`;
+    function goForms() { S.forms = true; S.home = S.law = false; S.q = ''; q.value = ''; S.open = null; history.replaceState(null, '', '#forms'); render(); closeMenu(); scrollTo(0, 0); }
+
+    // 契約條文
+    const lawHits = q => { const w = norm(q).split(' ').filter(Boolean); return CLAUSES.flatMap(g => g.rows).filter(r => w.every(x => norm(r.join(' ')).includes(x))); };
+    const lawTable = rows => `<table class="tbl stack mt-2"><thead><tr><th class="w-[26%]">什麼事</th><th class="w-[28%]">看哪裡</th><th>契約怎麼說</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${hl(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const lawPage = () => `<h2 class="text-2xl font-black">什麼事看契約第幾條</h2><p class="mt-2 text-[16px] text-slate-700 leading-8 max-w-3xl">寫簽呈和函要引契約時用。條次核對過本處的維護、中小排水和搶險開口契約，天數和比率每件可能不同，引用前請翻本案契約再核對一次。</p>
+      <section class="panel mt-6"><h3 class="h-sec">可以直接貼的句子</h3><p class="sub">套用前先核對條次。搶險契約的保險是第13條第3款，保固是第16條第2款。</p><ul class="mt-2">${CLAUSE_LINES.map(([k, v], i) => `<li class="flex flex-wrap sm:flex-nowrap items-start gap-x-4 gap-y-1 py-3 border-b border-slate-200"><span class="w-full sm:w-32 shrink-0 text-[15px] font-bold leading-7">${esc(k)}</span><span class="flex-1 min-w-0 text-[15px] leading-7">${esc(v)}</span><button onclick="Letters.copy(CLAUSE_LINES[${i}][1], '已複製，記得換成本案資料')" class="tbtn shrink-0">複製</button></li>`).join('')}</ul></section>
+      ${CLAUSES.map(g => `<section class="panel mt-6"><h3 class="h-sec">${esc(g.name)}</h3>${lawTable(g.rows)}</section>`).join('')}`;
+    function goLaw() { S.law = true; S.forms = S.home = false; S.q = ''; q.value = ''; S.open = null; history.replaceState(null, '', '#clauses'); render(); closeMenu(); scrollTo(0, 0); }
 
     // 首頁：問股長與情況總覽
     const pickRow = t => `<a href="#${t.id}" class="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-blue-50">${Letters.badge(t)}<span class="min-w-0"><span class="block text-[15px] leading-7 text-slate-900">${esc(t.when)}</span><span class="block text-[13px] leading-5 text-slate-500">${esc(t.title)}</span></span></a>`;
     function home() {
-      return `<section class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6"><h2 class="text-xl font-black">問工務組股長</h2>
-          <p class="mt-1.5 text-[15px] leading-7 text-slate-300">用平常講話的方式打出你遇到的事，下面會先列出用得到的公文。要問怎麼處理，就複製問題到 Gemini。</p>
-          <textarea id="ask" rows="2" oninput="onAsk(this.value)" aria-label="輸入你遇到的情況" placeholder="例如：廠商說下雨沒辦法施工，要怎麼回他" class="mt-3 w-full px-4 py-3 rounded-xl bg-white text-slate-900 text-[15px] leading-7 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+      return `<section class="panel"><h2 class="text-2xl font-black">問工務組股長</h2>
+          <p class="mt-1.5 text-[16px] leading-8 text-slate-700">把遇到的事直接打出來，下面會列出用得到的公文。想問怎麼處理，複製後到 Gemini 貼上。</p>
+          <textarea id="ask" rows="2" oninput="onAsk(this.value)" aria-label="輸入你遇到的情況" placeholder="例如：廠商說下雨沒辦法施工，要怎麼回他" class="find mt-3 !py-3 leading-7"></textarea>
           <div id="askHits"></div>
-          <div class="mt-3 flex flex-wrap items-center gap-2"><button onclick="copyAsk()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-500">複製問題</button><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-700 hover:bg-slate-600">開啟 Gemini 貼上</a></div></section>
-        <button onclick="goForms()" class="mt-4 w-full text-left rounded-2xl border border-slate-200 bg-white hover:border-slate-400 px-5 py-4 flex items-center justify-between gap-3"><span><span class="block text-base font-black text-slate-900">常用表單下載</span><span class="block text-[14px] text-slate-600 leading-6">開工、停工、展延、驗收、結算、保證金等 ${Letters.forms.length} 份空白表單</span></span><span class="shrink-0 text-sm font-bold text-blue-700">打開</span></button>
-        <h2 class="mt-8 text-2xl font-black">我遇到什麼情況</h2><p class="mt-1.5 text-[15px] text-slate-600 leading-7">從情況找公文，點下去就能看內容和複製。</p>
-        <div class="mt-4 lg:columns-2 gap-5">${TEMPLATE_SITUATIONS.map(([n, ids]) => `<section class="break-inside-avoid mb-5 bg-white rounded-2xl border border-slate-200 p-3 sm:p-4"><h3 class="px-3 pt-1 pb-1.5 text-base font-black text-slate-900">${n}</h3>${ids.map(get).map(pickRow).join('')}</section>`).join('')}</div>`;
+          <div class="mt-3 flex flex-wrap items-center gap-2.5"><button onclick="copyAsk()" class="btn">複製問題</button><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="tbtn !py-2.5">開啟 Gemini</a></div></section>
+        <h2 class="mt-10 text-2xl font-black">依情況找公文</h2>
+        <div class="mt-4 lg:columns-2 gap-5">${TEMPLATE_SITUATIONS.map(([n, ids]) => `<section class="break-inside-avoid mb-5 bg-white rounded-2xl border border-slate-200 p-3 sm:p-4"><h3 class="px-3 pt-1 pb-1.5 text-[17px] font-black">${n}</h3>${ids.map(get).map(pickRow).join('')}</section>`).join('')}</div>`;
     }
-    function onAsk(v) { const F = /管理費|試算|空[汙污]費.*(算|多少)/.test(v) ? Letters.forms.filter(f => f.id === 'c01') : [], L = !F.length && v.trim().length > 1 ? Letters.suggest(v) : []; askHits.innerHTML = F.length ? `<div class="mt-3 bg-white text-slate-900 rounded-xl p-2">${F.map(Letters.formRow).join('')}</div>` : L.length ? `<div class="mt-3 bg-white text-slate-900 rounded-xl p-2">${L.map(pickRow).join('')}</div>` : v.trim().length > 3 ? `<p class="mt-3 text-[15px] leading-7 text-slate-300">這個情況沒有現成的公文範本。按「複製問題」，到 Gemini 貼上，股長會教你怎麼處理。</p>` : ''; }
+    function onAsk(v) { const F = /管理費|試算|空[汙污]費.*(算|多少)/.test(v) ? Letters.forms.filter(f => f.id === 'c01') : [], L = !F.length && v.trim().length > 1 ? Letters.suggest(v) : []; askHits.innerHTML = F.length ? `<div class="mt-3 border-y border-slate-200 py-2">${F.map(Letters.formRow).join('')}</div>` : L.length ? `<div class="mt-3 border-y border-slate-200 py-2">${L.map(pickRow).join('')}</div>` : v.trim().length > 3 ? `<p class="mt-3 text-[15px] leading-7 text-slate-600">這個情況沒有現成的範本。按「複製問題」，到 Gemini 貼上再問。</p>` : ''; }
     function copyAsk() { const v = ask.value.trim(); if (!v) { ask.focus(); return; } Letters.copy(Letters.askPrompt(v), '已複製，到 Gemini 貼上就能問'); }
-    function goHome() { S.home = true; S.forms = false; S.q = ''; q.value = ''; S.open = null; history.replaceState(null, '', location.pathname); render(); closeMenu(); scrollTo(0, 0); }
+    function goHome() { S.home = true; S.forms = S.law = false; S.q = ''; q.value = ''; S.open = null; history.replaceState(null, '', location.pathname); render(); closeMenu(); scrollTo(0, 0); }
 
     function openCard(id) { S.open = S.open === id ? null : id; history.replaceState(null, '', S.open ? '#' + id : S.q ? location.pathname : '#cat-' + S.cat); render(); if (S.open) document.getElementById('c-' + id).scrollIntoView({ block: 'start', behavior: 'smooth' }); }
-    function pickCat(c) { S.home = false; S.forms = false; history.replaceState(null, '', '#cat-' + c); S.cat = c; S.stage = ''; S.type = '全部'; S.q = ''; q.value = ''; S.open = null; render(); scrollTo(0, 0); }
+    function pickCat(c) { S.home = S.forms = S.law = false; history.replaceState(null, '', '#cat-' + c); S.cat = c; S.stage = ''; S.type = '全部'; S.q = ''; q.value = ''; S.open = null; render(); scrollTo(0, 0); }
     function pickStage(s) { S.stage = s; S.type = '全部'; S.open = null; render(); closeMenu(); scrollTo(0, 0); }
     function pickType(ty) { S.type = ty; render(); }
     function onSearch(v) { S.q = v.trim(); S.type = '全部'; S.open = null; render(); }
@@ -183,7 +172,7 @@
     function closeMenu() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
     function fromHash() {
       const h = decodeURIComponent(location.hash.slice(1)), t = get(h), c = h.match(/^cat-(\d)$/), k = h.match(/^q=(.+)$/);
-      S.forms = h === 'forms'; S.home = !t && !c && !k && !S.forms; S.q = k ? k[1] : ''; q.value = S.q; S.stage = ''; S.type = '全部'; S.open = t ? t.id : null;
+      S.forms = h === 'forms'; S.law = h === 'clauses'; S.home = !t && !c && !k && !S.forms && !S.law; S.q = k ? k[1] : ''; q.value = S.q; S.stage = ''; S.type = '全部'; S.open = t ? t.id : null;
       if (t) S.cat = t.cats[0]; else if (c) S.cat = +c[1];
       render(); if (t) land(t.id); else scrollTo(0, 0);
     }
