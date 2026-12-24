@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./theme.js?v=2"></script>
-  <link rel="stylesheet" href="./site.css?v=2">
+  <link rel="stylesheet" href="./site.css?v=20261225">
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
@@ -98,11 +98,11 @@
     </div>
 
     <!-- Bottom Callout Annotations Strip -->
-    <div id="lbCaption" class="px-5 py-3 bg-slate-900/95 border-t border-slate-800 text-xs text-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
+    <div id="lbCaption" class="px-5 py-3 bg-slate-900/95 border-t border-slate-800 text-base text-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
   </div>
 
   <!-- 截圖資料與公文資料 -->
-  <script src="./boards_data.js?v=7"></script>
+  <script src="./boards_data.js?v=20261225"></script>
   <link rel="stylesheet" href="./letters.css?v=3">
   <script src="./templates_data.js?v=19"></script>
   <script src="./letters.js?v=6"></script>
@@ -532,6 +532,33 @@
       return sop.sheets.reduce((acc, sh) => acc + ((window.SOP_BOARDS[sh.code]?.cards?.length) || 0), 0);
     }
 
+    // 標註的字盡量放大到剛好填滿原工作表文字框的大小，最小 18
+    // 工程登記冊那張圖的標註太擠，單張顯示時往旁邊空白處排開，圖卡資料不動
+    const CALLOUT_SPREAD = {
+      S04_0: [{ x: 1060, y: 44, w: 360, h: 50 }, { x: 1087, y: 99, w: 560, h: 84 }, { x: 963, y: 189, w: 800, h: 84 }, { x: 1180, y: 300, w: 580, h: 84 }]
+    };
+
+    function calloutHtml(c, viewRight) {
+      const lines = String(c.text).split('\n');
+      const units = t => [...t].reduce((n, ch) => n + (ch.charCodeAt(0) > 255 ? 1 : 0.64), 0);
+      const heightAt = (fs, w) => lines.reduce((n, t) => n + Math.max(1, Math.ceil(units(t) * fs / (w - 26))), 0) * fs * 1.3 + 13;
+      const fits = (fs, w) => heightAt(fs, w) <= c.h * 1.08;
+      const wide = Math.max(c.w, Math.min(c.w * 1.4, viewRight - c.x - 6));
+      let fs = 32, w = c.w;
+      while (fs > 20 && !fits(fs, w)) fs--;
+      if (!fits(fs, w)) {
+        w = wide;
+        while (fs > 18 && !fits(fs, w)) fs--;
+      }
+      return `
+        <foreignObject x="${c.x}" y="${c.y}" width="${w + 12}" height="${Math.max(c.h + 180, 220)}" style="overflow:visible;pointer-events:none;">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="callout" style="display:inline-block;box-sizing:border-box;max-width:${w}px;background:#FFFBEB;color:#991B1B;border:2.5px solid #DC2626;border-radius:8px;padding:4px 9px;font-weight:800;font-size:${fs}px;line-height:1.3;box-shadow:0 6px 18px rgba(220,38,38,0.25);white-space:pre-line;word-break:break-word;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;">${esc(c.text)}</div>
+        </foreignObject>
+      `;
+    }
+
+    Object.entries(window.SOP_BOARDS || {}).forEach(([k, b]) => (b.cards || []).forEach((c, i) => { c.key = `${k}_${i}`; }));
+
     function buildSvgForCard(card, uid) {
       const [vx, vy, vw, vh] = card.viewBox;
       const p = card.pic;
@@ -550,14 +577,7 @@
         `;
       }).join('');
 
-      const calloutsSvg = (card.callouts || []).map(c => {
-        const boxW = Math.max(c.w + 28, 220);
-        return `
-        <foreignObject x="${c.x}" y="${c.y}" width="${boxW + 60}" height="${Math.max(c.h + 180, 220)}" style="overflow:visible;pointer-events:none;">
-          <div xmlns="http://www.w3.org/1999/xhtml" style="display:inline-block;max-width:${Math.max(c.w + 24, 300)}px;background:#FFFBEB;color:#991B1B;border:2.5px solid #DC2626;border-radius:8px;padding:6px 11px;font-weight:800;font-size:15px;line-height:1.4;box-shadow:0 6px 18px rgba(220,38,38,0.25);white-space:pre-line;word-break:break-word;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;">${esc(c.text)}</div>
-        </foreignObject>
-      `;
-      }).join('');
+      const calloutsSvg = (card.callouts || []).map((c, i) => calloutHtml({ ...c, ...((CALLOUT_SPREAD[card.key] || [])[i]) }, vx + vw)).join('');
 
       return `
         <svg viewBox="${vx} ${vy} ${vw} ${vh}" width="${vw}" height="${vh}" class="w-full h-auto max-h-[640px] mx-auto block select-none" xmlns="http://www.w3.org/2000/svg">
@@ -599,14 +619,7 @@
         `;
       }).join('');
 
-      const calloutsSvg = (board.callouts || []).map(c => {
-        const boxW = Math.max(c.w + 28, 220);
-        return `
-        <foreignObject x="${c.x}" y="${c.y}" width="${boxW + 60}" height="${Math.max(c.h + 180, 220)}" style="overflow:visible;pointer-events:none;">
-          <div xmlns="http://www.w3.org/1999/xhtml" style="display:inline-block;max-width:${Math.max(c.w + 24, 310)}px;background:#FFFBEB;color:#991B1B;border:2.5px solid #DC2626;border-radius:8px;padding:6px 11px;font-weight:800;font-size:15px;line-height:1.4;box-shadow:0 6px 18px rgba(220,38,38,0.25);white-space:pre-line;word-break:break-word;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;">${esc(c.text)}</div>
-        </foreignObject>
-      `;
-      }).join('');
+      const calloutsSvg = (board.callouts || []).map(c => calloutHtml(c, vx + vw)).join('');
 
       return `
         <svg viewBox="${vx} ${vy} ${vw} ${vh}" style="width:${Math.round(vw * boardZoom * 0.72)}px;max-width:none;height:auto;" class="block select-none" xmlns="http://www.w3.org/2000/svg">
@@ -798,7 +811,7 @@
             });
 
             // Make large documents span full width if only 1 card, else 2-col grid on desktop
-            const colSpan = board.cards.length === 1 ? 'md:col-span-2 max-w-4xl mx-auto w-full' : '';
+            const colSpan = board.cards.length === 1 ? 'md:col-span-2 max-w-4xl mx-auto w-full' : card.viewBox[2] > 1400 ? 'md:col-span-2 w-full' : '';
             const notes = calloutTexts.length ? `<ul class="shot-notes">${calloutTexts.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
 
             return `

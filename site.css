@@ -89,10 +89,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .shot-top .text-blue-600 { color: var(--st); font-weight: 600; }
 .shot-pic { background: #EFECE3; padding: 14px; }
 .shot-pic > div { overflow: hidden; border-radius: 4px; }
-.shot-notes { padding: 12px 16px 14px; font-size: 14px; line-height: 1.8; }
+.shot-notes { padding: 12px 16px 14px; font-size: 16px; line-height: 1.75; }
 .shot-notes li { position: relative; padding-left: 16px; }
 .shot-notes li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: #DC2626; }
-.cellnote { border-radius: 12px; background: #FDF6E3; padding: 14px 18px; font-size: 14px; line-height: 1.85; color: #4A3A14; }
+.cellnote { border-radius: 12px; background: #FDF6E3; padding: 14px 18px; font-size: 16px; line-height: 1.85; color: #4A3A14; }
 .artboard-bg { background: #EFECE3; }
 .hide-annots .annot-layer { display: none !important; }
 .watch { display: grid; grid-template-columns: auto 1fr; gap: 0 18px; background: #FCEFE9; border: 1px solid #F0CABD; border-radius: 16px; padding: 24px 32px 24px 26px; }
