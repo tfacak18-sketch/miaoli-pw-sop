@@ -493,7 +493,7 @@ const TEMPLATE_DATA = [
  },
  "type": "函",
  "origin": "nas",
- "title": "工地人員更換同意核備函",
+ "title": "工地人員更換同意核定函",
  "source": "115年實際公文（品管、職安、工地負責人、專任工程人員共用）",
  "sys": {
   "fileNo": "13020301",
