@@ -27,7 +27,8 @@ window.Letters = (() => {
 
   function inner(t) {
     const m = mode(t.id), real = t.origin === 'nas' ? '範例' : '範例';
-    const row = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+    const seq = v => esc(v).replace(/\s*➔\s*/g, '、');
+    const row = (k, v) => `<div><dt>${k}</dt><dd>${seq(v)}</dd></div>`;
     const no = /^\d+$/.test(t.sys.fileNo) ? `0115/${t.sys.fileNo}/01` : t.sys.fileNo;
     const tab = (k, s) => `<button onclick="Letters.setMode('${t.id}','${k}')" aria-pressed="${m === k}">${s}</button>`;
     return `<div class="flex flex-wrap items-center gap-2.5">
@@ -40,7 +41,7 @@ window.Letters = (() => {
       <div class="doc paper mt-4">${body(t)}</div>
       <p class="mt-2 text-[13px] text-slate-500">來源：${esc(t.source)}</p>
       <h4 class="mt-6 mb-2 text-[16px] font-black">公文系統怎麼設定</h4>
-      <dl class="setup">${row('檔號（年度自行更換）', no)}${row('保存年限', t.sys.keep)}${row('會辦順序', t.sys.route)}${row('核章', t.sys.sign)}<div class="wide">${row('正副本與附件', t.sys.send)}</div></dl>
+      <dl class="setup">${row('檔號（年度自行更換）', no)}${row('保存年限', t.sys.keep)}${row('會辦順序', t.sys.route)}${row('核章順序', t.sys.sign)}<div class="wide">${row('正副本與附件', t.sys.send)}</div></dl>
       <section class="tips mt-6"><h4 class="text-[16px] font-black mb-1.5">寫的時候注意</h4><ul class="space-y-1 text-[15px] leading-7 text-slate-800 list-disc pl-5">${t.tips.map(x => `<li>${L.hl(x)}</li>`).join('')}</ul></section>
       ${formChips(formsOf(t.id))}`;
   }

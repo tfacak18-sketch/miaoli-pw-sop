@@ -7,15 +7,15 @@
   <title>公文範本｜工務組作業手冊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./theme.js?v=1"></script>
-  <link rel="stylesheet" href="./site.css?v=1">
-  <link rel="stylesheet" href="./letters.css?v=2">
+  <script src="./theme.js?v=2"></script>
+  <link rel="stylesheet" href="./site.css?v=2">
+  <link rel="stylesheet" href="./letters.css?v=3">
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
-  <div class="lg:hidden sticky top-0 z-40 bg-white border-b border-slate-200 px-4 py-2.5 flex items-center gap-3">
+  <div class="topbar-m lg:hidden sticky top-0 z-40 px-4 py-2.5 flex items-center gap-3">
     <button onclick="toggleMenu()" aria-label="開啟分類選單" class="tbtn">選單</button>
     <div class="text-[16px] font-bold">公文範本</div>
   </div>
@@ -46,9 +46,9 @@
     <main id="main" class="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-9"></main>
   </div>
 
-  <script src="./templates_data.js?v=16"></script>
-  <script src="./clauses_data.js?v=1"></script>
-  <script src="./letters.js?v=4"></script>
+  <script src="./templates_data.js?v=17"></script>
+  <script src="./clauses_data.js?v=2"></script>
+  <script src="./letters.js?v=5"></script>
   <script>
     const TYPES = ['全部','函','書函','開會通知','會勘通知','大簽','簡簽','公文簽註單','會議紀錄','會勘紀錄','電子郵件'];
     const ORIGIN = { nas:'本處發過的公文', sop:'SOP 標準文字', syn:'依格式擬寫', anon:'匿名案例' };
@@ -77,6 +77,10 @@
     const stagesOf = c => [...new Set(TEMPLATE_DATA.filter(t => t.cats.includes(c)).map(t => t.stage[c]))].sort((a,b) => { const n = x => /^\d/.test(x) ? parseInt(x) : ({'特殊簽辦':50,'陳情與對外函':51,'會議與會勘紀錄':52}[x] || 60); return n(a)-n(b); });
     const stageName = s => s.replace(/^\d+\s*/, '');
 
+    // 分類頁的橫幅，每一類一個顏色
+    const CAT_ST = { 1: 1, 2: 3, 3: 4, 4: 2, 5: 5 };
+    const band = (name, note, st) => `<section class="band st${st}"><h2>${name}</h2><p class="mt-2">${note}</p></section>`;
+
     function renderNav() {
       const top = (on, fn, name, n) => `<button onclick="${fn}" aria-current="${!!on && !S.q}" class="side-item !grid-cols-[1fr_auto]"><span class="!text-inherit">${name}</span><span>${n}</span></button>`;
       nav.innerHTML = top(S.home, 'goHome()', '依情況找', '') + top(S.forms, 'goForms()', '空白表單', Letters.forms.length + ' 份') + top(S.law, 'goLaw()', '契約條文', '') + `<div class="side-group">依工程類別</div>` + TEMPLATE_CATS.map(c => {
@@ -96,6 +100,8 @@
 
     function render() {
       renderNav();
+      main.classList.remove('st1', 'st2', 'st3', 'st4', 'st5');
+      if (!S.q && !S.home) main.classList.add('st' + (S.forms ? 3 : S.law ? 5 : CAT_ST[S.cat]));
       if (S.forms && !S.q) { main.innerHTML = formsPage(); return; }
       if (S.law && !S.q) { main.innerHTML = lawPage(); return; }
       if (S.home && !S.q) { main.innerHTML = home(); return; }
@@ -104,8 +110,8 @@
       const cnt = ty => ty === '全部' ? byStage.length : byStage.filter(t => t.type === ty).length;
       const list = S.type === '全部' ? byStage : byStage.filter(t => t.type === S.type);
       let h = S.q
-        ? `<div class="flex flex-wrap items-end justify-between gap-2"><h2 class="text-2xl font-black">「${esc(S.q)}」找到 ${[all.length ? all.length + ' 篇公文' : '', formHits(S.q).length ? formHits(S.q).length + ' 份表單' : '', lawHits(S.q).length ? lawHits(S.q).length + ' 條契約條文' : ''].filter(Boolean).join('、') || '0 篇'}</h2><button onclick="clearQ()" class="text-sm font-bold text-blue-700 underline underline-offset-4">清除搜尋，回到分類</button></div>`
-        : `<h2 class="text-2xl font-black">${c.name}</h2><p class="mt-2 text-[16px] text-slate-700 leading-8 max-w-3xl">${c.note}</p>`;
+        ? `<div class="flex flex-wrap items-end justify-between gap-2"><h2 class="h-page">「${esc(S.q)}」找到 ${[all.length ? all.length + ' 篇公文' : '', formHits(S.q).length ? formHits(S.q).length + ' 份表單' : '', lawHits(S.q).length ? lawHits(S.q).length + ' 條契約條文' : ''].filter(Boolean).join('、') || '0 篇'}</h2><button onclick="clearQ()" class="text-sm font-bold text-blue-700 underline underline-offset-4">清除搜尋，回到分類</button></div>`
+        : band(c.name, c.note, CAT_ST[c.id]);
       h += `<div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="文件類型">${TYPES.filter(ty => cnt(ty) || ty === S.type).map(ty => `<button onclick="pickType('${ty}')" aria-pressed="${S.type === ty}" class="tbtn aria-pressed:bg-blue-50 aria-pressed:border-blue-600 aria-pressed:text-blue-800">${ty}<span class="ml-1.5 text-[13px] text-slate-500">${cnt(ty)}</span></button>`).join('')}${S.stage && !S.q ? `<button onclick="pickStage('')" class="tbtn !text-blue-700">只看${stageName(S.stage)}，按這裡看全部</button>` : ''}</div>`;
       const fs = S.q ? formHits(S.q) : [], ls = S.q ? lawHits(S.q) : [];
       if (ls.length) h += `<details class="mt-5 rounded-2xl border border-slate-200 bg-white" ${list.length ? '' : 'open'}><summary class="cursor-pointer px-4 py-3 text-[16px] font-bold">相關的契約條文 ${ls.length} 條</summary><div class="px-4 pb-4">${lawTable(ls)}</div></details>`;
@@ -114,7 +120,7 @@
       else if (!list.length && S.q && Letters.suggest(S.q).length) h += `<p class="mt-5 text-[15px] text-slate-600">沒有完全相同的字，最接近的是這幾篇：</p><div class="mt-3 space-y-3">${Letters.suggest(S.q).map(card).join('')}</div>`;
       else if (!list.length) h += `<div class="mt-8 p-8 bg-white rounded-2xl border border-slate-200 text-slate-600 leading-7">沒有符合的範本。試試較短的詞，例如「停工」「陳情」，或打開上方的關鍵字索引。</div>`;
       else if (S.q) h += `<div class="mt-5 space-y-3">${list.map(card).join('')}</div>`;
-      else stagesOf(S.cat).forEach(s => { const L = list.filter(t => t.stage[S.cat] === s); if (L.length) h += `<section class="mt-7"><h3 class="text-base font-black text-slate-800 mb-2.5">${stageName(s)}</h3><div class="space-y-3">${L.map(card).join('')}</div></section>`; });
+      else stagesOf(S.cat).forEach(s => { const L = list.filter(t => t.stage[S.cat] === s); if (L.length) h += `<section class="mt-7"><h3 class="h-sec mb-3">${stageName(s)}</h3><div class="space-y-3">${L.map(card).join('')}</div></section>`; });
       main.innerHTML = h;
     }
 
@@ -130,17 +136,17 @@
 
     Letters.hl = hl;
     const detail = t => `<div class="px-4 sm:px-5 pb-5 border-t border-slate-100 pt-4">${Letters.detail(t)}
-        <div class="mt-4 flex flex-wrap items-center gap-1.5">${t.keywords.map(k => `<button onclick="useKey('${k}')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-100 text-[14px] text-slate-700">${k}</button>`).join('')}${t.sop ? `<a href="./index.html#sop-${t.sop}" class="ml-auto text-sm font-bold text-blue-700 underline underline-offset-4">看 SOP ${t.sop} 圖解</a>` : ''}</div></div>`;
+        <div class="mt-4 flex flex-wrap items-center gap-1.5">${t.keywords.map(k => `<button onclick="useKey('${k}')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-blue-100 text-[14px] text-slate-700">${k}</button>`).join('')}${t.sop ? `<a href="./index.html#sop-${t.sop}" class="ml-auto text-sm font-bold text-blue-700 underline underline-offset-4">看作業流程第 ${Number(t.sop)} 章</a>` : ''}</div></div>`;
 
     // 表單下載
     const formHits = q => { const w = norm(q).split(' ').filter(Boolean); return Letters.forms.filter(f => { const s = norm([f.name, f.when, f.note, f.who, f.group].join(' ')); return w.every(x => s.includes(x)); }); };
-    const formsPage = () => `<h2 class="text-2xl font-black">空白表單</h2><p class="mt-2 text-[16px] text-slate-700 leading-8 max-w-3xl">填好的表單含有個資或帳號時，請存在自己的電腦或公務資料夾。</p>${[...new Set(Letters.forms.map(f => f.group))].map(g => `<section class="mt-7"><h3 class="text-base font-black text-slate-800 mb-2.5">${g}</h3><div class="space-y-2.5">${Letters.forms.filter(f => f.group === g).map(Letters.formRow).join('')}</div></section>`).join('')}`;
+    const formsPage = () => `${band('空白表單', '填好的表單含有個資或帳號時，請存在自己的電腦或公務資料夾。', 3)}${[...new Set(Letters.forms.map(f => f.group))].map(g => `<section class="mt-7"><h3 class="h-sec mb-3">${g}</h3><div class="space-y-2.5">${Letters.forms.filter(f => f.group === g).map(Letters.formRow).join('')}</div></section>`).join('')}`;
     function goForms() { S.forms = true; S.home = S.law = false; S.q = ''; q.value = ''; S.open = null; history.replaceState(null, '', '#forms'); render(); closeMenu(); scrollTo(0, 0); }
 
     // 契約條文
     const lawHits = q => { const w = norm(q).split(' ').filter(Boolean); return CLAUSES.flatMap(g => g.rows).filter(r => w.every(x => norm(r.join(' ')).includes(x))); };
     const lawTable = rows => `<table class="tbl stack mt-2"><thead><tr><th class="w-[26%]">什麼事</th><th class="w-[28%]">看哪裡</th><th>契約怎麼說</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${hl(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    const lawPage = () => `<h2 class="text-2xl font-black">什麼事看契約第幾條</h2><p class="mt-2 text-[16px] text-slate-700 leading-8 max-w-3xl">寫簽呈和函要引契約時用。條次核對過本處的維護、中小排水和搶險開口契約，天數和比率每件可能不同，引用前請翻本案契約再核對一次。</p>
+    const lawPage = () => `${band('什麼事看契約第幾條', '寫簽呈和函要引契約時用。條次核對過本處的維護、中小排水和搶險開口契約，天數和比率每件可能不同，引用前請翻本案契約再核對一次。', 5)}
       <section class="panel mt-6"><h3 class="h-sec">可以直接貼的句子</h3><p class="sub">套用前先核對條次。搶險契約的保險是第13條第3款，保固是第16條第2款。</p><ul class="mt-2">${CLAUSE_LINES.map(([k, v], i) => `<li class="flex flex-wrap sm:flex-nowrap items-start gap-x-4 gap-y-1 py-3 border-b border-slate-200"><span class="w-full sm:w-32 shrink-0 text-[15px] font-bold leading-7">${esc(k)}</span><span class="flex-1 min-w-0 text-[15px] leading-7">${esc(v)}</span><button onclick="Letters.copy(CLAUSE_LINES[${i}][1], '已複製，記得換成本案資料')" class="tbtn shrink-0">複製</button></li>`).join('')}</ul></section>
       ${CLAUSES.map(g => `<section class="panel mt-6"><h3 class="h-sec">${esc(g.name)}</h3>${lawTable(g.rows)}</section>`).join('')}`;
     function goLaw() { S.law = true; S.forms = S.home = false; S.q = ''; q.value = ''; S.open = null; history.replaceState(null, '', '#clauses'); render(); closeMenu(); scrollTo(0, 0); }
@@ -148,15 +154,15 @@
     // 首頁：問股長與情況總覽
     const pickRow = t => `<a href="#${t.id}" class="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-blue-50">${Letters.badge(t)}<span class="min-w-0"><span class="block text-[15px] leading-7 text-slate-900">${esc(t.when)}</span><span class="block text-[13px] leading-5 text-slate-500">${esc(t.title)}</span></span></a>`;
     function home() {
-      return `<section class="panel"><h2 class="text-2xl font-black">問工務組股長</h2>
-          <p class="mt-1.5 text-[16px] leading-8 text-slate-700">把遇到的事直接打出來，下面會列出用得到的公文。想問怎麼處理，複製後到 Gemini 貼上。</p>
-          <textarea id="ask" rows="2" oninput="onAsk(this.value)" aria-label="輸入你遇到的情況" placeholder="例如：廠商說下雨沒辦法施工，要怎麼回他" class="find mt-3 !py-3 leading-7"></textarea>
-          <div id="askHits"></div>
-          <div class="mt-3 flex flex-wrap items-center gap-2.5"><button onclick="copyAsk()" class="btn">複製問題</button><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="tbtn !py-2.5">開啟 Gemini</a></div></section>
-        <h2 class="mt-10 text-2xl font-black">依情況找公文</h2>
-        <div class="mt-4 lg:columns-2 gap-5">${TEMPLATE_SITUATIONS.map(([n, ids]) => `<section class="break-inside-avoid mb-5 bg-white rounded-2xl border border-slate-200 p-3 sm:p-4"><h3 class="px-3 pt-1 pb-1.5 text-[17px] font-black">${n}</h3>${ids.map(get).map(pickRow).join('')}</section>`).join('')}</div>`;
+      return `<section class="band"><h2>問工務組股長</h2>
+          <p class="mt-2">把遇到的事直接打出來，下面會列出用得到的公文。想問怎麼處理，複製後到 Gemini 貼上。</p>
+          <textarea id="ask" rows="2" oninput="onAsk(this.value)" aria-label="輸入你遇到的情況" placeholder="例如：廠商說下雨沒辦法施工，要怎麼回他" class="find mt-5 leading-7 max-w-2xl block"></textarea>
+          <div class="mt-3.5 flex flex-wrap items-center gap-2.5"><button onclick="copyAsk()" class="btn">複製問題</button><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="tbtn !py-3">開啟 Gemini</a></div></section>
+        <div id="askHits"></div>
+        <h2 class="mt-10 h-page">依情況找公文</h2>
+        <div class="mt-5 lg:columns-2 gap-5">${TEMPLATE_SITUATIONS.map(([n, ids], i) => `<section class="sit st${i % 5 + 1}"><h3>${n}</h3>${ids.map(get).map(pickRow).join('')}</section>`).join('')}</div>`;
     }
-    function onAsk(v) { const F = /管理費|試算|空[汙污]費.*(算|多少)/.test(v) ? Letters.forms.filter(f => f.id === 'c01') : [], L = !F.length && v.trim().length > 1 ? Letters.suggest(v) : []; askHits.innerHTML = F.length ? `<div class="mt-3 border-y border-slate-200 py-2">${F.map(Letters.formRow).join('')}</div>` : L.length ? `<div class="mt-3 border-y border-slate-200 py-2">${L.map(pickRow).join('')}</div>` : v.trim().length > 3 ? `<p class="mt-3 text-[15px] leading-7 text-slate-600">這個情況沒有現成的範本。按「複製問題」，到 Gemini 貼上再問。</p>` : ''; }
+    function onAsk(v) { const F = /管理費|試算|空[汙污]費.*(算|多少)/.test(v) ? Letters.forms.filter(f => f.id === 'c01') : [], L = !F.length && v.trim().length > 1 ? Letters.suggest(v) : []; askHits.innerHTML = F.length ? `<div class="panel !py-3 mt-4">${F.map(Letters.formRow).join('')}</div>` : L.length ? `<div class="panel !py-3 mt-4">${L.map(pickRow).join('')}</div>` : v.trim().length > 3 ? `<p class="mt-4 text-[16px] leading-7 text-slate-700">這個情況沒有現成的範本。按「複製問題」，到 Gemini 貼上再問。</p>` : ''; }
     function copyAsk() { const v = ask.value.trim(); if (!v) { ask.focus(); return; } Letters.copy(Letters.askPrompt(v), '已複製，到 Gemini 貼上就能問'); }
     function goHome() { S.home = true; S.forms = S.law = false; S.q = ''; q.value = ''; S.open = null; history.replaceState(null, '', location.pathname); render(); closeMenu(); scrollTo(0, 0); }
 
