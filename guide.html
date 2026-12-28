@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKILL 安裝與使用手冊｜工務組作業手冊</title>
+  <style>
+    :root {
+      --bg: #F5F2EA;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --brand: #14606B;
+      --brand-soft: #EAF4F3;
+      --accent: #059669;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 16px 60px;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.65;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #0A2F37, #124A54);
+      color: #FFF; border-radius: 20px; padding: 28px 32px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+    }
+    .hero .tag {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(227,178,60,.16); border: 1px solid rgba(227,178,60,.45);
+      color: #F0CB74; font-size: 12px; font-weight: 700;
+    }
+    .hero h1 { margin: 10px 0 8px; font-size: 26px; font-weight: 900; }
+    .hero p { margin: 0; color: #CBD5E1; font-size: 14px; }
+    .links-bar { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 10px; text-decoration: none;
+      font-size: 13px; font-weight: 800; background: #E3B23C; color: #2E2204;
+    }
+    .btn-link.alt { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); }
+    .section {
+      margin-top: 22px; background: var(--card); border-radius: 18px;
+      padding: 24px 28px; border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 14px; font-size: 19px; font-weight: 900;
+      display: flex; align-items: center; gap: 8px; color: #0F172A;
+      border-bottom: 2px solid #E2E8F0; padding-bottom: 10px;
+    }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .step-box {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .step-num {
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
+      background: var(--brand); color: #FFF; font-size: 12px; font-weight: 800; margin-bottom: 6px;
+    }
+    .step-box h3 { margin: 4px 0 6px; font-size: 15px; }
+    .step-box p { margin: 0; font-size: 13px; color: var(--muted); }
+    .alert {
+      margin-top: 14px; padding: 13px 16px; border-radius: 12px;
+      background: var(--warn-bg); border: 1.5px solid #F59E0B; color: #92400E;
+      font-size: 13.5px; font-weight: 700;
+    }
+    .ex-card {
+      border: 1.5px solid #E3DFD3; border-radius: 15px; padding: 18px 20px;
+      margin-bottom: 16px; background: #FFFFFF;
+    }
+    .ex-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .ex-badge {
+      padding: 3px 10px; border-radius: 8px; background: var(--brand-soft);
+      color: var(--brand); font-weight: 800; font-size: 12px;
+    }
+    .ex-title { font-size: 16px; font-weight: 900; color: #0F172A; }
+    .meta { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
+    .prompt-wrap {
+      position: relative; background: #0E3A42; color: #F8FAFC;
+      border-radius: 12px; padding: 14px 110px 14px 16px;
+      font-family: Consolas, "Microsoft JhengHei", monospace; font-size: 13.5px;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: #14606B; color: #FFF; border: none; border-radius: 8px;
+      padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .copy-btn:hover { background: #14606B; }
+    ul.checks { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; color: #334155; }
+    ul.checks li { margin-bottom: 4px; }
+    code {
+      background: #EAF4F3; color: #0C3F47; padding: 2px 6px; border-radius: 6px;
+      font-family: Consolas, monospace; font-weight: 700;
+    }
+    @media print {
+      body { background: #FFF; padding: 0; }
+      .copy-btn, .links-bar { display: none; }
+      .section, .ex-card { break-inside: avoid; box-shadow: none; }
+    }
+    .btn-link.alt { color: #fff; }
+    .step-box a, .section p a { color: #14606B; font-weight: 700; }
+    @media (max-width: 560px) { .hero, .section { padding: 20px 16px; } .prompt-wrap { padding: 50px 14px 14px; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">農業部農田水利署苗栗管理處・工務組專用</span>
+    <h1>工務組 SKILL 安裝與使用手冊</h1>
+    <p>先下載 SKILL，照步驟裝進 Gemini，再從下面挑一個範例複製去問。</p>
+    <div class="links-bar">
+      <a class="btn-link" href="./skill/public-works-review.zip" download>下載 SKILL（v2.3）</a>
+      <a class="btn-link alt" href="https://gemini.google.com" target="_blank">開啟 Gemini 網頁版</a>
+      <a class="btn-link alt" href="./index.html" target="_blank">開啟工務組 SOP 圖文網站</a>
+      <a class="btn-link alt" href="./cheatsheet.html" target="_blank">開啟一頁式 A4 速查卡</a>
+      <a class="btn-link alt" href="./templates.html" target="_blank">開啟優良公文・簽呈・會議紀錄範本庫</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>一、安裝步驟（每個 Gemini 帳號裝一次）</h2>
+    <div class="steps">
+      <div class="step-box">
+        <span class="step-num">步驟 1｜防錯亂設定</span>
+        <h3>關閉個人化記憶、保留活動記錄</h3>
+        <p>登入 Gemini，左下角「設定與說明」， <strong>關閉</strong>「個人化智慧服務／儲存的資訊」（防角色錯亂），但<strong>保持開啟</strong>「Gemini 應用程式活動記錄」（讓左側筆記本功能運作）。</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">步驟 2｜上傳技能包</span>
+        <h3>下載 SKILL，再上傳到 Gemini</h3>
+        <p>先<a href="./skill/public-works-review.zip" download>下載 public-works-review.zip</a>。打開 Gemini，依序點左側的「<strong>自訂</strong>」、「<strong>技能</strong>」、「<strong>建立</strong>」、「<strong>上傳技能</strong>」，選取剛下載的檔案（<strong>請勿解壓縮</strong>）上傳並啟用。如果出現「技能未通過安全性掃描」，先確認選的是剛下載的 zip，再傳一次；還是不行就先停下來，跟工事股說。</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">步驟 3｜開新對話，切到「任務」</span>
+        <h3>輸入 @public-works-review 開始問</h3>
+        <p>按「新對話」，把輸入框下面的「對話」切成「<strong>任務</strong>」，模型選 <strong>Neon</strong>，再打 <code>@public-works-review</code> 和你的問題。每次開新對話都會跳回「對話」，要再切一次。看到畫面出現 <code>Using skill</code>，就是有讀到。</p>
+      </div>
+    </div>
+    <div class="alert">
+      小撇步：在 Gemini 對話框輸入 <code>@pub</code> 時就會跳出 <code>public-works-review</code> 選單，點選後直接拖入掃描 PDF 檔案即可，完全不用再貼審查規則！<br>契約可以和來文一起上傳，或放進該工程的「筆記本」。筆記本和「對話」也能用技能，但要等比較久，而且有時候會沒讀到。<br>它如果說「沒有載入」「沒有讀到」，那一則的答案不要用，切到「任務」再問一次。<br>要審整本結算書、寫特殊大簽，可以改選 <strong>Carbon</strong>，檢查得更細，時間大約是 Neon 的兩倍以上。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>二、同仁最常用 7 大實戰對話範例（點右側按鈕一鍵複製）</h2>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">範例 1｜審「開口契約維護派工單＋單次預算書」（6大規則＋新版VBA三費驗算）</span>
+        <span class="ex-badge">開口契約必用</span>
+      </div>
+      <div class="meta"><strong>上傳檔案</strong>：工作站送來的《維護工程通知單(含子單 001-1~n)＋單次工程預算書＋數量表＋照片 PDF》（或《搶險搶修通知單 PDF》）</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 幫我審這份開口契約派工單跟預算書，原契約總額 1,070,000 元、主體工作費 871,543 元、環保費 9,576 元、職安費 9,576 元、管理費 118,581 元。</span></div>
+      <ul class="checks">
+        <li><strong>自動抓錯</strong>：① 逐張驗算站長決行子單是否 <code>≦ 150,000 元</code>；② 子單工項加總是否等於總單（抓漏加1包水泥砂等誤差）；③ 總單開工日是否取最早子單開工日、有無民國年份打錯；④ 依本處新版 VBA <code>ROUNDDOWN</code> 驗算環保/職安/管理費與空汙費三級距（差 1 元或漏填預算總額欄即提醒）；⑤ 單一工區混凝土 <code>&gt; 2 m³</code> 是否皆已附設計斷面圖。</li>
+        <li><strong>自動擬稿</strong>：有錯產出「貼 LINE 退補正清單」；無誤產出標註「<strong>工事＋設計雙股長核章、會辦管理組、副本(均含附件)</strong>」同意備查函稿！（若為搶險搶修自動改用免會管理組範本）。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">範例 2｜審「工程報開工」卷宗（自動分流一般委外 vs 開口自辦）</span>
+        <span class="ex-badge">開工核備必用</span>
+      </div>
+      <div class="meta"><strong>上傳檔案</strong>：《一般工程報開工 PDF》或《開口契約報開工 PDF》</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 幫我審查這份報開工卷宗有沒有缺失，並幫我擬開工備查函稿（保險單還沒出來，工作站專責人員指派○○○君）。</span></div>
+      <ul class="checks">
+        <li><strong>自動抓錯</strong>：工程名稱漏字、公文層轉日期倒置、人員登錄表預計完工日無效曆日（如 <code>5月59日</code>）、證號欄誤填考試院及格字號、品管人員近4年36小時回訓與職安人員近2年6小時回訓效期。</li>
+        <li><strong>自動擬稿</strong>：產出會辦 保單承辦同仁、註記 <code>保險單後補</code> 之備查函稿；委外監造案自動於說明二指派工作站專責人員，中小排工程自動於副本加列 <code>管理組</code>。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">範例 3｜審「展延工期／停工後復工併辦展延」卷宗（v2 規則）</span>
+        <span class="ex-badge">工期核算必用</span>
+      </div>
+      <div class="meta"><strong>上傳檔案</strong>：《申報展延工期 PDF》或《停工後申報復工併辦展延 PDF》</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 幫我審這件展延工期資料，驗算工期表跟預定進度表對不對，並擬核備函。</span></div>
+      <ul class="checks">
+        <li><strong>自動抓錯</strong>：自動區分「單純展延（復工申請書標為免附，不誤判缺件）」或「停復工併辦展延（必檢復工申請書與復工日＝停工迄日+1）」，驗算原契約完工日、跨月大小月與閏年2月日曆天、逐月《展延工期表》縱橫平衡及《修正後預定進度表》<code>100.00%</code>。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">範例 4｜請款單「5% 保留金多扣零頭湊仟元整數」秒算 ＆ 審請款包</span>
+        <span class="ex-badge">請款計價必用</span>
+      </div>
+      <div class="meta"><strong>免傳檔直接算</strong>（或上傳掃描好的《請款審核表＋請款單＋發票＋估驗詳細表 PDF》要求審查）</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 這案本期估驗計價金額是 1,333,543 元，幫我算本處請款單暫扣 5% 保留金湊仟元整數、發票要開多少、大寫國字跟請款單附記文字。</span></div>
+      <ul class="checks">
+        <li><strong>秒算結果</strong>：自動算出建議暫扣保留金 <code>67,543 元</code>、應核發款額（發票金額）<code>1,266,000 元</code>（<code>新臺幣壹佰貳拾陸萬陸仟元整</code>）及請款單「附記」欄標準句；若上傳掃描檔則同步檢查下半表斜線劃除與兩張表藍色 <code>[經核與印模單相符]</code> 章。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">範例 5｜審手寫「現場會勘紀錄」或地主放棄施作擬《公文簽註單》</span>
+        <span class="ex-badge">會勘簽辦必用</span>
+      </div>
+      <div class="meta"><strong>上傳檔案</strong>：《手寫會勘紀錄＋簽到表照片》或《工作站反映地主放棄施作來簽 PDF》</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 幫我審這份現場會勘紀錄有沒有權責地雷，並針對工作站來簽擬本處公文簽註單，簽請准由工作站邀集地主與承商召開變更設計會勘。</span></div>
+      <ul class="checks">
+        <li><strong>防踩雷檢查</strong>：比對結論指派單位在簽到表上有無親簽、私有土地有無《土地使用同意書》、有無口頭超做契約外工項，手寫模糊字跡自動標記待確認，並產出本處標準《公文簽註單》。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">範例 6｜工程決算 11 項審核 ＆ 代算《混凝土試體評估表》偏差係數</span>
+        <span class="ex-badge">結決算必用</span>
+      </div>
+      <div class="meta"><strong>上傳檔案</strong>：《TAF 混凝土抗壓試驗報告照片》或《工程決算審核卷宗 PDF》</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 決算書 140kg/cm² 混凝土設計量 4 m³，試驗報告 5 顆試體強度是 345、352、329、360、368，幫我算本處混凝土試體評估表每一格數字，並提醒無構造物中小排辦決算要注意什麼。</span></div>
+      <ul class="checks">
+        <li><strong>精準統計與紅線提醒</strong>：依本處公式（分母 <code>n</code>）算出平均強度 <code>350.80</code>、標準差 <code>13.35</code>、偏差係數 <code>3.80% (&lt;20%合格)</code>；同步提醒《保固切結書》保固金 <code>≧1%</code> 且四個日期必填中文大寫國字、無構造物中小排免移管紀錄時務必把「管理組」從會辦移除！</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">範例 7｜新進同仁直接問任何流程（圖表＋範本＋SOP 網站紅框截圖直達）</span>
+        <span class="ex-badge">新人帶教必用</span>
+      </div>
+      <div class="meta"><strong>免傳檔直接問</strong>：公文檔號、契約61頁、監造/施工品質計畫、開口派驗、中小排配合款、退空汙費等全流程</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 我是新人，請問中小排水開口契約單次完工要怎麼派驗收？之後要向苗栗縣政府跟鄉鎮公所請領配合款要準備哪些資料？收到支票怎麼簽？</span></div>
+      <ul class="checks">
+        <li><strong>圖文手把手回覆</strong>：自動給出流程方塊圖、應備份數核章表（提醒中小排派驗收要同步加發縣府與公所 2 封會驗函、收到支票於來文簽註移財務組並會主計室）、公文範本，並附上定版 SOP 圖文網站對應章節直達連結！</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🆕 三、v2.3 新增用法（點右側按鈕一鍵複製）</h2>
+    <p style="font-size:13.5px;color:#475569;margin-top:0;">已經裝過舊版的，到「技能」頁點開舊的 <code>public-works-review</code>，按右上角「⋯」選「<strong>取代技能</strong>」，再選新的 zip（<a href="./skill/public-works-review.zip" download>下載 public-works-review.zip</a>），不用先刪除。如果出現「技能未通過安全性掃描」，先確認選的是從這個網站下載的 zip，再傳一次；還是不行就先停下來，跟工事股說。原本 7 個範例的用法都沒有變。</p>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 0｜講一句話就好，缺什麼它會問你</span>
+        <span class="ex-badge">最推薦</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：免準備。手邊有契約書封面或來文，拍照一起傳更快。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 幫我寫復工的函。</span></div>
+      <ul class="checks">
+        <li>它會先問3到5題，每題都寫去哪裡找。照號碼回答就好，例如「1 四湖圳改善工程 2 不知道 3 6月13日停、9月17日復工」。</li>
+        <li>不知道的就回「不知道」，它會先留空，並告訴你去哪裡找。</li>
+        <li>你一回答，它就直接給可以貼進公文系統的全文，天數和金額也幫你算好。</li>
+        <li>最後會附一張「案件資料卡」，存起來，下次辦同一案時貼給它，就不用重講。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 A｜附件直接丟，馬上知道哪裡錯，公文一起出來</span>
+        <span class="ex-badge">每天都用</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：任何廠商或工作站送來的 PDF、掃描檔、照片。頁數多的時候分批上傳比較準。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 幫我審這份附件。先告訴我可不可以核章，再用表格列出第幾頁、哪一欄、原本寫什麼、應該改成什麼，最後直接給我可以複製的公文全文。</span></div>
+      <ul class="checks">
+        <li>第一行就是結論：可以核章，或需補正幾處。</li>
+        <li>錯誤表會寫出頁碼、欄位、原文、應改為、依據、誰要改。</li>
+        <li>看不清楚的地方會另外列「需要人工確認」，請你翻原件看一眼。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 B｜流標檢討簽、複雜特殊大簽</span>
+        <span class="ex-badge">特殊大簽</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：可附上流標紀錄、工作站來簽、契約條款或廠商來函。沒有檔案也可以直接口述。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 「○○圳改善工程」已經流標3次，第1次2家投標、第2次1家、第3次0家。單價用的是去年行情，工區只能用小型機具進場。請幫我寫一份流標檢討大簽，列出甲乙丙三個方案比較，並寫出建議方案跟會辦順序。</span></div>
+      <ul class="checks">
+        <li>停工免計工期、違約金、減價收受、災害經費、跨年度保留款也是同樣用法，把案情換掉就可以。</li>
+        <li>引用的採購法條文，送核前請到全國法規資料庫確認現行條文。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 C｜回覆民眾、民代陳情函</span>
+        <span class="ex-badge">陳情答覆</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：陳情書或民代、公所來函 PDF，加上工作站現勘照片或查復資料。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 這是民眾陳情書跟工作站的查復資料。請先把陳情人問的每一點編號列出來，再判斷是不是本處權責，然後幫我寫復函。陳情人姓名、電話、住址不要出現在副本。</span></div>
+      <ul class="checks">
+        <li>會先分成四類：本處可辦、涉私有地、非本處權責、再次陳情。</li>
+        <li>每一點都會對應到處置情形，避免漏答又被陳情一次。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 D｜履約催辦、警告函</span>
+        <span class="ex-badge">催辦廠商</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：前次催辦函、督導紀錄或契約條款頁。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 廠商督導缺失到期還沒改善，我們第一次函是115年8月3日發的。請幫我寫第二次催辦函，要引用前函、寫明新的改善期限，並依我附的契約條款寫出逾期的後果。契約沒寫的罰則不要寫。</span></div>
+      <ul class="checks">
+        <li>第一次請改善、第二次引用前函、第三次寫明契約後果，力道會逐次加重。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 E｜逐字稿或筆記，變成會議紀錄和結論</span>
+        <span class="ex-badge">會議結論</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：錄音逐字稿、手寫筆記照片、LINE對話、簽到表。逐字稿最好寫上會議日期。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 這是今天開會的逐字稿。請幫我整理成正式會議紀錄，結論一條一條寫清楚誰、什麼時候以前、做什麼，再給我分工追蹤表和檢送紀錄的函。逐字稿沒講到的不要自己補。</span></div>
+      <ul class="checks">
+        <li>一次給三份：會議紀錄、分工追蹤表、檢送函。會勘紀錄也適用。</li>
+        <li>會分清楚哪些是結論、哪些只是意見、哪些還沒決定。</li>
+        <li>最後會列出「請你確認這幾點」，附上逐字稿原句。</li>
+        <li>沒有出席的單位不會被寫成「同意」。發出去前要先給工務組長看過。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 E2｜展延、結算決算、缺失改善，交件前先檢查</span>
+        <span class="ex-badge">少被退件</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：展延附件、結算書或決算書、缺失改善表，整份 PDF 或拍照都可以。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 這是廠商送來的展延工期資料。交給股長之前先幫我檢查一次，告訴我缺哪些附件、哪裡算錯、哪裡沒蓋章，再幫我寫一段可以貼LINE請廠商補正的文字。</span></div>
+      <ul class="checks">
+        <li>把「展延工期」換成「決算書」或「缺失改善表」，一樣可以用。</li>
+        <li>天數和金額它會重算一次，並寫出算式。</li>
+        <li>章蓋得清不清楚，請你再翻原件看一眼。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 F｜有問題直接問</span>
+        <span class="ex-badge">知識問答</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：免傳檔。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 搶險搶修通知單備查要不要會辦管理組？副本要給誰、哪些要含附件？請告訴我依據哪一章。</span></div>
+      <ul class="checks">
+        <li>第一句就是答案，後面附出處。技能裡沒有的規定會直接說沒有，並告訴你可以問誰。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 G｜新人第一次辦，請股長帶你做</span>
+        <span class="ex-badge">新人必看</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：免傳檔。把你遇到的事用平常講話的方式打出來就好。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 我是新人，廠商今天送開工報告來，我第一次辦，不知道從哪裡開始。請一步一步教我，專有名詞也請解釋。</span></div>
+      <ul class="checks">
+        <li>回答會先講結論，再講為什麼，再一步一步帶你做。</li>
+        <li>語氣像坐在旁邊的股長，不會罵人。做錯了也可以問，例如「結算書金額算錯已經寄出去了，怎麼辦」。</li>
+        <li>涉及錢、工期、罰款的事，它會提醒你往上報，最後由股長和長官決定。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 H｜要空白表單</span>
+        <span class="ex-badge">表單下載</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：免傳檔。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 廠商要申請展延工期，要填哪些表？請給我下載網址，並告訴我每一張最容易填錯哪裡。</span></div>
+      <ul class="checks">
+        <li>網站「常用表單下載」有29份空白表單：開工、停工、復工、展延、督導、監造、驗收、結算、決算、保證金、保固、費用試算。</li>
+        <li>填好的表單有個資或帳號，請存在公務資料夾。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 I｜工作站的派工單和預算書，幫忙糾錯</span>
+        <span class="ex-badge">派工審查</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：掃描的總單、子單、預算書、數量計算表。第一次用時，連主契約的詳細價目表一起傳。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 這是工作站送來的派工單和預算書，幫我檢查哪裡寫錯。</span></div>
+      <ul class="checks">
+        <li>會重算每張子單的總額，超過15萬元又由站長決行的會列出來。</li>
+        <li>子單、總單、預算書的數量、單位、日期會互相比對，不一致的寫出頁碼和應改的數字。</li>
+        <li>最後會給你一段可以貼LINE請工作站更正的文字，和退回補正的函。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 J｜派工的環保費、職安費、管理費試算</span>
+        <span class="ex-badge">費用試算</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：免傳檔，或傳主契約的詳細價目表。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 這次派工的環保費、職安費、管理費怎麼算，幫我試算。</span></div>
+      <ul class="checks">
+        <li>它會問你主契約的五個數字，和這一次的主體工作費。</li>
+        <li>回答後列出三費、營業稅、空污費和總計，每一項都有算式。</li>
+        <li>同一本契約，下次只要給新的主體工作費。</li>
+      </ul>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-title">新增 K｜寫簽呈要引契約第幾條</span>
+        <span class="ex-badge">契約條文</span>
+      </div>
+      <div class="meta"><strong>準備資料</strong>：免傳檔。有本案契約的話一起傳更準。</div>
+      <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製指令</button><span>@public-works-review 廠商要申請展延，簽呈要引契約第幾條？</span></div>
+      <ul class="checks">
+        <li>會告訴你條、款、目，並給可以直接貼進說明的句子。</li>
+        <li>條次是照本處現有的開口契約整理的，送出前請翻本案契約核對。</li>
+      </ul>
+    </div>
+
+    <div class="alert">想自己找範例？打開 <a href="./templates.html" target="_blank">優良公文範本庫</a>，可以用關鍵字找到同類公文，切換原例與挖空範本後一鍵複製。<a href="./templates.html#forms" target="_blank">常用表單下載</a>也在同一個網站。</div>
+    <div class="alert">AI 審過的金額、日期、文號，核章前請再對一次原件。上傳陳情案前，請先確認共用帳號可以放這類個資。</div>
+  </div>
+
+  <div class="section">
+    <h2>四、一案一筆記本：工程基本資料卡範本（點右側一鍵複製）</h2>
+    <p style="font-size:13.5px;color:#475569;margin-top:0;">新建工程筆記本時，可直接將《契約書 PDF》、《預算書 PDF》拖入來源，或複製下方基本資料卡貼入筆記本：</p>
+    <div class="prompt-wrap"><button class="copy-btn" onclick="copyPrev(this)">複製資料卡</button><span>【工程基本資料卡】
+- 工程名稱：(115)○○工作站維護工程開口契約
+- 案號／契約編號：ML115XXXX ／ 苗管工契字第○○○號
+- 工程型態：開口契約-工作站自辦維護（或：一般工程-委外設計監造 ／ 緊急搶險搶修 ／ 中小排水工程）
+- 轄管工作站與監造人員：○○工作站 ／ 站長：○○○ ／ 監造員：○○○
+- 設計監造／專案管理公司：無（委外案填顧問公司全銜）
+- 承攬廠商全銜：○○土木包工業（或○○營造有限公司）
+- 簽約日／開工日／原竣工期限：115年○月○日 ／ 115年○月○日 ／ 115年11月30日（工期○○日曆天）
+- 原契約總金額：1,070,000 元（履約保證金：○○,○○○ 元）
+- 開口契約原契約四費（供單次派工自動驗算新版VBA三費）：
+  • 原契約主體工作費：871,543 元
+  • 原契約環境保護措施費：9,576 元
+  • 原契約職業安全衛生費：9,576 元
+  • 原契約廠商管理費：118,581 元
+- 經費來源備註：土地改良物修護費（或含苗栗縣政府、○○鎮公所中小排配合款）</span></div>
+  </div>
+</div>
+
+<script>
+function copyPrev(btn) {
+  const txt = btn.nextElementSibling.textContent;
+  navigator.clipboard.writeText(txt);
+  const old = btn.textContent;
+  btn.textContent = "✅ 已複製！";
+  btn.style.background = "#059669";
+  setTimeout(() => { btn.textContent = old; btn.style.background = "#14606B"; }, 1500);
+}
+</script>
+</body>
+</html>
